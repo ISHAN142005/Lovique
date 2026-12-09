@@ -37,6 +37,11 @@ create index if not exists idx_lovique_media_creator on public.lovique_media (cr
 alter table public.lovique_gifts enable row level security;
 alter table public.lovique_media enable row level security;
 
+-- Explicit grants for service_role (required when "Grant API access to new tables automatically" is off)
+grant usage on schema public to service_role;
+grant all on table public.lovique_gifts to service_role;
+grant all on table public.lovique_media to service_role;
+
 -- Create private storage bucket (not publicly listed):
 insert into storage.buckets (id, name, public)
 values ('lovique-private-media', 'lovique-private-media', false)

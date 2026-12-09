@@ -184,13 +184,10 @@ export function GiftStudioShell({
         }
         showToast(isPublish ? "Gift published! Your shareable link is ready." : "Draft saved safely.");
       } else {
+        const errBody = await res.json().catch(() => ({}));
+        const reason = typeof errBody?.error === "string" ? errBody.error : `Server returned ${res.status}`;
         setStorageMode("browser-only");
-        setGift(payload);
-        showToast(
-          isPublish
-            ? "Saved in local preview mode. Backend persistence activates in Phase 6."
-            : "Draft saved to your browser."
-        );
+        showToast(`Could not publish to cloud storage (${reason}). Saved locally in browser.`);
       }
     } catch {
       setStorageMode("browser-only");

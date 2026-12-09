@@ -103,7 +103,11 @@ export async function POST(request: Request) {
     res.cookies.set(cookieOpts.name, cookieValue, cookieOpts);
     return res;
   } catch (err) {
-    console.error("POST /api/gifts error:", err);
-    return NextResponse.json({ error: "Failed to save gift." }, { status: 500 });
+    const detail = err instanceof Error ? err.message : "Unknown server error";
+    console.error("POST /api/gifts error:", detail);
+    return NextResponse.json(
+      { error: `Failed to save gift: ${detail}` },
+      { status: 500 }
+    );
   }
 }
