@@ -9,6 +9,7 @@ import { GiftBoxesEditor } from "@/components/studio/GiftBoxesEditor";
 import { MemoryTimelineEditor } from "@/components/studio/MemoryTimelineEditor";
 import { AudioStudioEditor } from "@/components/studio/AudioStudioEditor";
 import { SurprisesAndDelightsEditor } from "@/components/studio/SurprisesAndDelightsEditor";
+import { RecipientExperience } from "@/components/recipient/RecipientExperience";
 
 export function GiftStudioClient({
   initialGiftId,
@@ -31,6 +32,7 @@ export function GiftStudioClient({
         surprises: ({ gift, onChange }) => (
           <SurprisesAndDelightsEditor gift={gift} onChange={onChange} />
         ),
+        previewExperience: (gift) => <RecipientExperience gift={gift} isPreview />,
       }}
     />
   );

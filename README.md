@@ -69,6 +69,12 @@ src/
   - Chronological Memory Timeline (`MemoryTimelineView` + `MemoryTimelineEditor`) with category badges, dates, pearl nodes & optional memory photos
   - User-controlled Music & Voice Engine (`GentleAmbientPlayer` Web Audio API + `GiftAudioPlayer` + `AudioStudioEditor`) with 4 built-in melodies, custom audio upload, volume/mute & voice recording (never unexpected autoplay)
   - All 15 independently configurable Interactive Surprise modules (Compliment Jar, Open When Letters, Daily Surprise, Countdown, Heart Secret, HTML5 Canvas Scratch-to-Reveal, Fortune Cookie, Memory Quiz, Reasons List, Wish Wall, Starry Sky, Blooming Garden, Butterfly Meadow, Velvet Photo Reveal, Scavenger Hunt) + 4 Additional Creative Delights (Folding Greeting Card, Artisanal Chocolate Box, Digital Teddy Bear, Blow-Out Candles Cake)
+- [x] **Phase 5 — Recipient Experience & Choreography**:
+  - Dedicated distraction-free `RecipientExperience` storybook completely isolated from creator editing controls
+  - Multi-scene opening sequence (soft petal transition -> personalized welcome -> interactive wax envelope / gift box / blooming bouquet centerpiece -> choreographed chapter sequence -> closing keepsake signature & Replay button)
+  - Full `prefers-reduced-motion` support + instant Skip Intro option
+  - Curated live recipient demo at `/demo` & real live Recipient Preview inside the Gift Creation Studio
+  - Polished Not-Found, Expired-Gift, Password Lock, and Recipient-Name Lock screens (`GiftErrorStates`)
 
 ---
 
