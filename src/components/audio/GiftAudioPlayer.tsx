@@ -13,9 +13,10 @@ export function GiftAudioPlayer({ audio }: { audio: AudioConfig }) {
   const htmlAudioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    const audioEl = htmlAudioRef.current;
     return () => {
       synthRef.current?.stop();
-      htmlAudioRef.current?.pause();
+      audioEl?.pause();
     };
   }, []);
 

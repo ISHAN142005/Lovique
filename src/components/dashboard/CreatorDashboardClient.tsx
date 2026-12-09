@@ -45,71 +45,73 @@ export function CreatorDashboardClient() {
     setTimeout(() => setToast(null), 3200);
   }, []);
 
-  const loadGifts = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/gifts", { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        const serverGifts = (data.gifts ?? []) as GiftSummary[];
-        if (data.storageMode) setStorageMode(data.storageMode);
-
-        // Merge any browser-only drafts not yet saved to server
-        const serverIds = new Set(serverGifts.map((g) => g.id));
-        const localOnly: GiftSummary[] = listLocalDrafts()
-          .filter((d) => !serverIds.has(d.id))
-          .map((d) => ({
-            id: d.id,
-            slug: d.slug,
-            status: "draft" as const,
-            occasion: d.occasion,
-            customOccasion: d.customOccasion,
-            relationship: d.relationship,
-            recipientName: d.recipient.name || "Unsaved Browser Draft",
-            senderName: d.recipient.senderName || "You",
-            themePreset: d.theme.preset,
-            passwordProtected: Boolean(d.privacy.passwordProtected),
-            recipientNameLock: Boolean(d.privacy.recipientNameLock),
-            expiresAt: d.privacy.expiresAt ?? null,
-            photoCount: d.gallery.photos.length,
-            boxCount: d.giftBoxes.length,
-            createdAt: d.createdAt,
-            updatedAt: d.updatedAt,
-            publishedAt: null,
-          }));
-
-        setGifts([...serverGifts, ...localOnly]);
-      }
-    } catch {
-      // Fallback to local drafts only
-      const fallback = listLocalDrafts().map((d) => ({
-        id: d.id,
-        slug: d.slug,
-        status: "draft" as const,
-        occasion: d.occasion,
-        customOccasion: d.customOccasion,
-        relationship: d.relationship,
-        recipientName: d.recipient.name || "Local Draft",
-        senderName: d.recipient.senderName || "You",
-        themePreset: d.theme.preset,
-        passwordProtected: Boolean(d.privacy.passwordProtected),
-        recipientNameLock: Boolean(d.privacy.recipientNameLock),
-        expiresAt: d.privacy.expiresAt ?? null,
-        photoCount: d.gallery.photos.length,
-        boxCount: d.giftBoxes.length,
-        createdAt: d.createdAt,
-        updatedAt: d.updatedAt,
-        publishedAt: null,
-      }));
-      setGifts(fallback);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    loadGifts();
-  }, [loadGifts]);
+    let active = true;
+    async function hydrate() {
+      try {
+        const res = await fetch("/api/gifts", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (!active) return;
+          const serverGifts = (data.gifts ?? []) as GiftSummary[];
+          if (data.storageMode) setStorageMode(data.storageMode);
+
+          const serverIds = new Set(serverGifts.map((g) => g.id));
+          const localOnly: GiftSummary[] = listLocalDrafts()
+            .filter((d) => !serverIds.has(d.id))
+            .map((d) => ({
+              id: d.id,
+              slug: d.slug,
+              status: "draft" as const,
+              occasion: d.occasion,
+              customOccasion: d.customOccasion,
+              relationship: d.relationship,
+              recipientName: d.recipient.name || "Unsaved Browser Draft",
+              senderName: d.recipient.senderName || "You",
+              themePreset: d.theme.preset,
+              passwordProtected: Boolean(d.privacy.passwordProtected),
+              recipientNameLock: Boolean(d.privacy.recipientNameLock),
+              expiresAt: d.privacy.expiresAt ?? null,
+              photoCount: d.gallery.photos.length,
+              boxCount: d.giftBoxes.length,
+              createdAt: d.createdAt,
+              updatedAt: d.updatedAt,
+              publishedAt: null,
+            }));
+
+          setGifts([...serverGifts, ...localOnly]);
+        }
+      } catch {
+        if (!active) return;
+        const fallback = listLocalDrafts().map((d) => ({
+          id: d.id,
+          slug: d.slug,
+          status: "draft" as const,
+          occasion: d.occasion,
+          customOccasion: d.customOccasion,
+          relationship: d.relationship,
+          recipientName: d.recipient.name || "Local Draft",
+          senderName: d.recipient.senderName || "You",
+          themePreset: d.theme.preset,
+          passwordProtected: Boolean(d.privacy.passwordProtected),
+          recipientNameLock: Boolean(d.privacy.recipientNameLock),
+          expiresAt: d.privacy.expiresAt ?? null,
+          photoCount: d.gallery.photos.length,
+          boxCount: d.giftBoxes.length,
+          createdAt: d.createdAt,
+          updatedAt: d.updatedAt,
+          publishedAt: null,
+        }));
+        setGifts(fallback);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    hydrate();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const copyGiftLink = async (gift: GiftSummary) => {
     const url = getShareUrl(gift.slug);

@@ -7,12 +7,15 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatDisplayDate(dateStr?: string | null): string {
   if (!dateStr) return "";
-  const parsed = new Date(dateStr);
+  // Handle ISO date-only strings deterministically across SSR & client timezones
+  const isoDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim());
+  const parsed = new Date(isoDateOnly ? `${dateStr.trim()}T12:00:00Z` : dateStr);
   if (Number.isNaN(parsed.getTime())) return dateStr;
   return parsed.toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 

@@ -253,17 +253,17 @@ export function BouquetStudioEditor({ gift, onChange }: BouquetStudioEditorProps
                         type="button"
                         onClick={() => updateBouquet((b) => ({ ...b, wrapping: id }))}
                         className={cn(
-                          "flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs transition-all cursor-pointer",
+                          "flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[11px] leading-tight transition-all cursor-pointer",
                           bouquet.wrapping === id
                             ? "border-[#A34F72] bg-[#FCE8EF]/60 font-medium text-[#49343E]"
                             : "border-[#F0D7E1] bg-[#FFF9F4] text-[#7B616E]"
                         )}
                       >
                         <span
-                          className="h-4 w-4 shrink-0 rounded-full border border-black/10"
+                          className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/10"
                           style={{ backgroundColor: style.front }}
                         />
-                        <span className="truncate">{style.name}</span>
+                        <span>{style.name}</span>
                       </button>
                     )
                   )}
@@ -282,17 +282,17 @@ export function BouquetStudioEditor({ gift, onChange }: BouquetStudioEditorProps
                         type="button"
                         onClick={() => updateBouquet((b) => ({ ...b, ribbon: id }))}
                         className={cn(
-                          "flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs transition-all cursor-pointer",
+                          "flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[11px] leading-tight transition-all cursor-pointer",
                           bouquet.ribbon === id
                             ? "border-[#A34F72] bg-[#FCE8EF]/60 font-medium text-[#49343E]"
                             : "border-[#F0D7E1] bg-[#FFF9F4] text-[#7B616E]"
                         )}
                       >
                         <span
-                          className="h-4 w-4 shrink-0 rounded-full border border-black/10"
+                          className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/10"
                           style={{ backgroundColor: style.fill }}
                         />
-                        <span className="truncate">{style.name}</span>
+                        <span>{style.name}</span>
                       </button>
                     )
                   )}

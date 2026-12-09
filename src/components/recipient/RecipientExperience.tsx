@@ -33,9 +33,17 @@ interface RecipientExperienceProps {
 }
 
 export function RecipientExperience({ gift, isPreview = false }: RecipientExperienceProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const [stage, setStage] = useState<Stage>(() => (prefersReducedMotion ? "welcome" : "loading"));
+  const reducedMotionPref = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  const [stage, setStage] = useState<Stage>("loading");
   const [replaySeed, setReplaySeed] = useState(0);
+
+  const prefersReducedMotion = mounted && Boolean(reducedMotionPref);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   const theme = resolveTheme(gift.theme);
   const colors = theme.resolvedColors;
@@ -290,7 +298,7 @@ export function RecipientExperience({ gift, isPreview = false }: RecipientExperi
       }}
     >
       {/* Gentle drifting petals / decorations unless minimal or reduced motion */}
-      {!prefersReducedMotion && gift.theme.decorations !== "minimal" && (
+      {mounted && !prefersReducedMotion && gift.theme.decorations !== "minimal" && (
         <FloatingPetals density={stage === "opened" ? "soft" : "celebration"} />
       )}
 
