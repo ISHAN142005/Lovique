@@ -64,6 +64,11 @@ src/
   - Original SVG Virtual Bouquet Studio (`BouquetCanvas` + `BouquetStudioEditor`) with 14 illustrated flower varieties, bouquet sizes, 6 wrapping papers, 6 satin ribbons, 5 foliage styles, 5 backdrop moods, bouquet card & bloom reveal replay
   - Personal Photo Gallery (`PhotoGalleryView` + `PhotoGalleryEditor`) with drag-and-drop private upload, file type & size validation, reorder/replace/delete, Polaroid / Collage / Film-Strip / Memory-Wall layouts, 4 frame styles & accessible fullscreen lightbox
   - Wax-Sealed Love Letter Studio (`InteractiveEnvelopeLetter` + `LetterStudioEditor`) with 5 stationery papers, 5 envelopes, 5 wax seal emblems & shades, 4 fonts, optional starter prompts, animated wax-seal opening & live microphone voice-note recording
+- [x] **Phase 4 — Gift Boxes, Memory Timeline, Music/Voice & Interactive Surprises**:
+  - Interactive Wrapped Gift Boxes (`GiftBoxesExperience` + `GiftBoxesEditor`) with satin ribbon untying, celebratory petal burst, optional attached photos & re-wrapping
+  - Chronological Memory Timeline (`MemoryTimelineView` + `MemoryTimelineEditor`) with category badges, dates, pearl nodes & optional memory photos
+  - User-controlled Music & Voice Engine (`GentleAmbientPlayer` Web Audio API + `GiftAudioPlayer` + `AudioStudioEditor`) with 4 built-in melodies, custom audio upload, volume/mute & voice recording (never unexpected autoplay)
+  - All 15 independently configurable Interactive Surprise modules (Compliment Jar, Open When Letters, Daily Surprise, Countdown, Heart Secret, HTML5 Canvas Scratch-to-Reveal, Fortune Cookie, Memory Quiz, Reasons List, Wish Wall, Starry Sky, Blooming Garden, Butterfly Meadow, Velvet Photo Reveal, Scavenger Hunt) + 4 Additional Creative Delights (Folding Greeting Card, Artisanal Chocolate Box, Digital Teddy Bear, Blow-Out Candles Cake)
 
 ---
 
