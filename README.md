@@ -75,6 +75,24 @@ src/
   - Full `prefers-reduced-motion` support + instant Skip Intro option
   - Curated live recipient demo at `/demo` & real live Recipient Preview inside the Gift Creation Studio
   - Polished Not-Found, Expired-Gift, Password Lock, and Recipient-Name Lock screens (`GiftErrorStates`)
+- [x] **Phase 6 — Backend Persistence, Private Media & Shareable URLs**:
+  - Separated `GiftRepository` abstraction (`src/lib/storage/giftRepository.ts`) supporting zero-config Local Server persistence (`.lovique-data/`) and turnkey Supabase cloud storage (`supabase/schema.sql`)
+  - Signed HttpOnly creator session cookies (`lovique_creator`) and per-gift unlock cookies (`lovique_unlock_<slug>`) via HMAC-SHA256 + `scrypt` password hashing (`src/lib/server/security.ts`)
+  - Protected REST APIs: `GET/POST /api/gifts`, `GET/PATCH/DELETE /api/gifts/[id]`, `POST /api/gifts/[id]/duplicate`, `POST /api/gifts/slug/[slug]/unlock`, `POST /api/media`, `GET/DELETE /api/media/[id]`
+  - Private-by-default uploaded media streaming (verifies creator ownership or published + non-expired + unlocked status)
+  - Public shareable recipient route (`/g/[slug]`) with privacy-aware dynamic OpenGraph metadata (`robots: noindex` by default, zero creator controls exposed)
+
+---
+
+## Backend & Cloud Storage Configuration
+
+Out of the box, LOVIQUE persists saved drafts, published shareable gifts, and private media uploads on the server under `.lovique-data/` (git-ignored, outside `public/`).
+
+To enable global multi-device cloud storage with **Supabase**:
+1. Copy `.env.example` to `.env.local`.
+2. Create a Supabase project and run [`supabase/schema.sql`](./supabase/schema.sql) in the SQL Editor.
+3. Fill in `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `LOVIQUE_SESSION_SECRET` in `.env.local` (never expose `SUPABASE_SERVICE_ROLE_KEY` to the browser).
+4. Restart `npm run dev` — LOVIQUE automatically switches to Supabase cloud persistence.
 
 ---
 

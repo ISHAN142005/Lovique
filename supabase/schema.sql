@@ -1,0 +1,39 @@
+-- LOVIQUE Production Database Schema for Supabase
+-- Run this SQL in your Supabase SQL Editor when enabling cloud persistence.
+
+create table if not exists public.lovique_gifts (
+  id text primary key,
+  slug text unique not null,
+  creator_id text not null,
+  status text not null check (status in ('draft', 'published')),
+  payload jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  published_at timestamptz
+);
+
+create index if not exists idx_lovique_gifts_slug on public.lovique_gifts (slug);
+create index if not exists idx_lovique_gifts_creator on public.lovique_gifts (creator_id);
+
+create table if not exists public.lovique_media (
+  media_id text primary key,
+  gift_id text not null references public.lovique_gifts (id) on delete cascade,
+  creator_id text not null,
+  file_name text not null,
+  mime_type text not null,
+  size_bytes integer not null,
+  kind text not null check (kind in ('image', 'audio')),
+  storage_path text not null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_lovique_media_gift on public.lovique_media (gift_id);
+
+-- Row Level Security: deny all direct anon access; server routes access via service role only.
+alter table public.lovique_gifts enable row level security;
+alter table public.lovique_media enable row level security;
+
+-- Create private storage bucket (run once in Storage or SQL):
+insert into storage.buckets (id, name, public)
+values ('lovique-private-media', 'lovique-private-media', false)
+on conflict (id) do nothing;
