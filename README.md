@@ -55,6 +55,11 @@ src/
   - Official LOVIQUE brand identity, SVG logo trio, favicon, typography & color tokens
   - Centralized Gift Data Model (`src/types/gift.ts`) & 7+1 Theme Registry (`src/lib/themes.ts`)
   - Full editorial landing page (Hero with animated bespoke bouquet illustration, How It Works, Interactive Experience Showcase, Bouquet Gallery, Polaroid Memory Examples, Why Digital Gifts Matter, clearly marked Demo Testimonials, Accordion FAQ & Footer)
+- [x] **Phase 2 — Multi-Step Gift Creation Studio**:
+  - Interactive 6-step builder (`/create` and `/create/[id]`) with clickable step indicator, Back/Next navigation, and automatic browser draft autosave
+  - Occasion selector (10 occasions + custom), Relationship selector (8 relationships), Recipient & Sender details with opening centerpiece chooser
+  - Experience Theme selector (7 curated presets + Custom Atelier color editor + decorations & transition mood)
+  - Reveal Sequence reordering, Final Review checklist, privacy & lock controls, and Desktop/Mobile Live Preview modal
 
 ---
 

@@ -35,19 +35,19 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
           <LoviqueLogo variant="lockup" tone="dark" size={compact ? "sm" : "md"} />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary navigation">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#63364B]/85 transition-colors hover:text-[#A34F72]"
+              className="text-sm font-medium text-[#63364B]/85 transition-colors hover:text-[#A34F72] whitespace-nowrap"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <LinkButton href="/create" variant="primary" size="sm">
             <Sparkles className="h-3.5 w-3.5" />
             Create a Gift
@@ -56,7 +56,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
 
         <button
           type="button"
-          className="inline-flex md:hidden items-center justify-center rounded-full border border-[#EED2DE] bg-white p-2 text-[#63364B] hover:bg-[#FCE8EF]/60"
+          className="inline-flex lg:hidden items-center justify-center rounded-full border border-[#EED2DE] bg-white p-2 text-[#63364B] hover:bg-[#FCE8EF]/60"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -67,7 +67,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
 
       {/* Mobile Menu Drawer */}
       {menuOpen && (
-        <div className="md:hidden border-t border-[#F0D7E1] bg-[#FFF9F4] px-5 pb-6 pt-4 shadow-lovique">
+        <div className="lg:hidden border-t border-[#F0D7E1] bg-[#FFF9F4] px-5 pb-6 pt-4 shadow-lovique">
           <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => (
               <Link

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="cafe" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9F4"/>
+      <stop offset="55%" stop-color="#FFF1E8"/>
+      <stop offset="100%" stop-color="#F5C6D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#cafe)"/>
+  <circle cx="300" cy="240" r="145" fill="#FFFFFF" fill-opacity="0.72" stroke="#E9D6C2" stroke-width="2"/>
+  <circle cx="245" cy="225" r="56" fill="#FFF9F4" stroke="#E9D6C2" stroke-width="2.5"/>
+  <circle cx="245" cy="225" r="42" fill="#D49A79" fill-opacity="0.55"/>
+  <path d="M235 222C235 212 245 212 245 220C245 212 255 212 255 222C255 232 245 239 245 239C245 239 235 232 235 222Z" fill="#FFF9F4"/>
+  <ellipse cx="365" cy="255" rx="54" ry="34" fill="#F2CBA5" stroke="#C89367" stroke-width="2"/>
+  <path d="M335 245C350 232 380 232 395 245" stroke="#C89367" stroke-width="2" stroke-linecap="round"/>
+  <path d="M342 260C356 250 374 250 388 260" stroke="#C89367" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="360" cy="165" r="18" fill="#F5C6D8"/>
+  <circle cx="380" cy="176" r="12" fill="#FCE8EF"/>
+  <path d="M325 180L355 165" stroke="#8CA38A" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
