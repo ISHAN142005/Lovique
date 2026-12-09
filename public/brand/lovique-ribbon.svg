@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" fill="none" role="img" aria-label="LOVIQUE ribbon emblem">
+  <path d="M48 31C42 20 26 12 18 19C12 24 16 34 26 34C35 34 43 32 48 31Z" stroke="#A34F72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 31C54 20 70 12 78 19C84 24 80 34 70 34C61 34 53 32 48 31Z" stroke="#A34F72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="31" r="4.2" fill="#FCE8EF" stroke="#63364B" stroke-width="2"/>
+  <path d="M45 35C41 44 35 51 28 56" stroke="#63364B" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M51 35C55 44 61 51 68 56" stroke="#63364B" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="48" cy="13" r="1.8" fill="#E9D6C2"/>
+</svg>

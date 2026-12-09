@@ -1,1 +1,76 @@
-# Lovique
+# LOVIQUE — A little world, made with love.
+
+**LOVIQUE** is a luxury personalized digital gifting platform where creators handcraft interactive digital keepsakes—complete with bespoke virtual flower bouquets, wax-sealed letters, polaroid memories, wrapped gift boxes, timelines, music & voice notes, and 15+ interactive surprises—delivered through a private, unguessable shareable link.
+
+---
+
+## Brand Identity & Design System
+
+| Token | Value | Role |
+|---|---|---|
+| Blush Rose | `#F5C6D8` | Primary romantic rose accent |
+| Baby Pink | `#FCE8EF` | Soft satin tint & badges |
+| Rosewood | `#A34F72` | Editorial highlights & seals |
+| Deep Berry | `#63364B` | Primary CTAs & brand wordmark |
+| Warm Ivory | `#FFF9F4` | Primary atelier paper canvas |
+| Champagne | `#E9D6C2` | Pearl dividers & delicate borders |
+| Soft Lavender | `#E9DDF8` | Dreamy secondary accents |
+| Elegant Ink | `#49343E` | High-contrast readable body ink |
+
+- **Typography**: `Cormorant Garamond` (brand identity), `Playfair Display` (editorial headings), `DM Sans` (interface & body), `Allura` (handwritten letters & accents).
+- **Logo Assets**: Primary wordmark (`public/brand/lovique-wordmark.svg`), intertwined LQ monogram (`public/brand/lovique-monogram.svg`), minimal ribbon emblem (`public/brand/lovique-ribbon.svg`), and favicon (`src/app/icon.svg`).
+
+---
+
+## Tech Stack & Architecture
+
+- **Framework**: Next.js 16 (App Router) + React 19 + TypeScript (strict)
+- **Styling**: Tailwind CSS v4 with custom LOVIQUE design tokens
+- **Motion**: Framer Motion with `prefers-reduced-motion` support
+- **Icons**: Lucide React + original custom SVG botanical & stationery illustrations
+- **Testing**: Vitest
+
+### Directory Structure
+
+```text
+src/
+├── app/                   # Next.js App Router pages, layouts, and API routes
+├── components/
+│   ├── brand/             # Reusable LOVIQUE wordmark, monogram & ribbon components
+│   ├── decorations/       # Original SVG floral bouquets, wax seals, satin bows, petals
+│   ├── landing/           # Modular public homepage sections
+│   ├── layout/            # Boutique public header & footer
+│   └── ui/                # Reusable accessible buttons, badges, editorial cards
+├── config/                # Configurable brand identity & metadata
+├── lib/                   # Theme registry, utilities, persistence & audio engines
+└── types/                 # Centralized TypeScript Gift Data Model
+```
+
+---
+
+## Completed Phases
+
+- [x] **Phase 1 — Foundation, Brand System & Public Landing Page**:
+  - Next.js + TypeScript + Tailwind CSS v4 + Framer Motion + Vitest setup
+  - Official LOVIQUE brand identity, SVG logo trio, favicon, typography & color tokens
+  - Centralized Gift Data Model (`src/types/gift.ts`) & 7+1 Theme Registry (`src/lib/themes.ts`)
+  - Full editorial landing page (Hero with animated bespoke bouquet illustration, How It Works, Interactive Experience Showcase, Bouquet Gallery, Polaroid Memory Examples, Why Digital Gifts Matter, clearly marked Demo Testimonials, Accordion FAQ & Footer)
+
+---
+
+## Local Setup
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Verification Scripts
+
+```bash
+npm run typecheck
+npm run test
+npm run build
+```
