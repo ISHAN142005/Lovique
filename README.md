@@ -60,6 +60,10 @@ src/
   - Occasion selector (10 occasions + custom), Relationship selector (8 relationships), Recipient & Sender details with opening centerpiece chooser
   - Experience Theme selector (7 curated presets + Custom Atelier color editor + decorations & transition mood)
   - Reveal Sequence reordering, Final Review checklist, privacy & lock controls, and Desktop/Mobile Live Preview modal
+- [x] **Phase 3 — Bouquet Studio, Photo Gallery & Love Letter Studio**:
+  - Original SVG Virtual Bouquet Studio (`BouquetCanvas` + `BouquetStudioEditor`) with 14 illustrated flower varieties, bouquet sizes, 6 wrapping papers, 6 satin ribbons, 5 foliage styles, 5 backdrop moods, bouquet card & bloom reveal replay
+  - Personal Photo Gallery (`PhotoGalleryView` + `PhotoGalleryEditor`) with drag-and-drop private upload, file type & size validation, reorder/replace/delete, Polaroid / Collage / Film-Strip / Memory-Wall layouts, 4 frame styles & accessible fullscreen lightbox
+  - Wax-Sealed Love Letter Studio (`InteractiveEnvelopeLetter` + `LetterStudioEditor`) with 5 stationery papers, 5 envelopes, 5 wax seal emblems & shades, 4 fonts, optional starter prompts, animated wax-seal opening & live microphone voice-note recording
 
 ---
 
