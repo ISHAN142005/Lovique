@@ -81,6 +81,10 @@ src/
   - Protected REST APIs: `GET/POST /api/gifts`, `GET/PATCH/DELETE /api/gifts/[id]`, `POST /api/gifts/[id]/duplicate`, `POST /api/gifts/slug/[slug]/unlock`, `POST /api/media`, `GET/DELETE /api/media/[id]`
   - Private-by-default uploaded media streaming (verifies creator ownership or published + non-expired + unlocked status)
   - Public shareable recipient route (`/g/[slug]`) with privacy-aware dynamic OpenGraph metadata (`robots: noindex` by default, zero creator controls exposed)
+- [x] **Phase 7 — Creator Dashboard, Privacy & Publishing**:
+  - Card-based Creator Dashboard (`/dashboard`) with summary metrics, All / Published / Drafts filter tabs, search, theme preview ribbons, and privacy lock badges
+  - Full gift lifecycle controls: Create, Edit, Duplicate, Publish/Unpublish toggle, Copy Shareable Link, WhatsApp Share, Live Open, and Delete with confirmation (including private media cleanup)
+  - Custom LOVIQUE 404 page (`src/app/not-found.tsx`) and `.env.example` setup template
 
 ---
 
