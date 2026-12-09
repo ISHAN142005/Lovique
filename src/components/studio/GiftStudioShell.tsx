@@ -95,7 +95,9 @@ export function GiftStudioShell({
   const [savingServer, setSavingServer] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [storageMode, setStorageMode] = useState<"supabase" | "local-server" | "browser-only">("local-server");
+  const [storageMode, setStorageMode] = useState<
+    "supabase" | "local-server" | "ephemeral-tmp" | "browser-only"
+  >("local-server");
   const hydratedRef = useRef(false);
 
   const showToast = useCallback((msg: string) => {

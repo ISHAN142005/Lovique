@@ -4,7 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { nanoid } from "nanoid";
 import type { GiftProject } from "@/types/gift";
 
-export type StorageMode = "supabase" | "local-server";
+export type StorageMode = "supabase" | "local-server" | "ephemeral-tmp";
 
 export interface StoredMediaMeta {
   mediaId: string;
@@ -33,7 +33,10 @@ export interface GiftRepository {
   deleteMedia(mediaId: string, creatorId: string): Promise<boolean>;
 }
 
-const DATA_ROOT = path.join(process.cwd(), ".lovique-data");
+const IS_VERCEL_RUNTIME = Boolean(process.env.VERCEL);
+const DATA_ROOT = IS_VERCEL_RUNTIME
+  ? path.join("/tmp", ".lovique-data")
+  : path.join(process.cwd(), ".lovique-data");
 const GIFTS_DIR = path.join(DATA_ROOT, "gifts");
 const MEDIA_DIR = path.join(DATA_ROOT, "media");
 
@@ -47,7 +50,7 @@ function sanitizeId(raw: string): string {
 }
 
 class LocalServerGiftRepository implements GiftRepository {
-  mode: StorageMode = "local-server";
+  mode: StorageMode = IS_VERCEL_RUNTIME ? "ephemeral-tmp" : "local-server";
 
   async saveGift(gift: GiftProject): Promise<GiftProject> {
     await ensureLocalDirs();
@@ -229,6 +232,25 @@ class SupabaseGiftRepository implements GiftRepository {
   }
 
   async deleteGift(id: string, creatorId: string): Promise<boolean> {
+    // Clean up all private media files and rows associated with this gift
+    const { data: mediaRows } = await this.client
+      .from("lovique_media")
+      .select("storage_path")
+      .eq("gift_id", id)
+      .eq("creator_id", creatorId);
+
+    if (mediaRows && mediaRows.length > 0) {
+      const paths = mediaRows.map((r) => r.storage_path).filter(Boolean);
+      if (paths.length > 0) {
+        await this.client.storage.from(this.bucket).remove(paths);
+      }
+      await this.client
+        .from("lovique_media")
+        .delete()
+        .eq("gift_id", id)
+        .eq("creator_id", creatorId);
+    }
+
     const { error } = await this.client
       .from("lovique_gifts")
       .delete()

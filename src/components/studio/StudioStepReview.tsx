@@ -26,7 +26,7 @@ interface StudioStepReviewProps {
   onOpenPreview: () => void;
   saving: boolean;
   publishing: boolean;
-  storageMode: "supabase" | "local-server" | "browser-only";
+  storageMode: "supabase" | "local-server" | "ephemeral-tmp" | "browser-only";
 }
 
 export function StudioStepReview({
@@ -280,8 +280,14 @@ export function StudioStepReview({
           {storageMode !== "supabase" && (
             <p className="text-[11px] text-[#7B616E]">
               Storage notice: Currently running in{" "}
-              <strong>{storageMode === "local-server" ? "Local Server Persistence" : "Local Browser Preview"}</strong>{" "}
-              mode. Published links work immediately on this host; configure Supabase in <code>.env.local</code> for global multi-device cloud sharing.
+              <strong>
+                {storageMode === "ephemeral-tmp"
+                  ? "Temporary Preview Storage (Vercel /tmp)"
+                  : storageMode === "local-server"
+                  ? "Local Server Persistence"
+                  : "Local Browser Preview"}
+              </strong>{" "}
+              mode. Connect Supabase environment variables in Vercel for permanent worldwide shareable links.
             </p>
           )}
         </div>

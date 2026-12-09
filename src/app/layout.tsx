@@ -45,6 +45,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(BRAND_CONFIG.domain),
   title: {
     default: `${BRAND_CONFIG.name} — ${BRAND_CONFIG.tagline}`,
     template: `%s | ${BRAND_CONFIG.name}`,

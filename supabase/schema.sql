@@ -1,5 +1,5 @@
 -- LOVIQUE Production Database Schema for Supabase
--- Run this SQL in your Supabase SQL Editor when enabling cloud persistence.
+-- Run this SQL in your Supabase SQL Editor before deploying to Vercel.
 
 create table if not exists public.lovique_gifts (
   id text primary key,
@@ -15,9 +15,12 @@ create table if not exists public.lovique_gifts (
 create index if not exists idx_lovique_gifts_slug on public.lovique_gifts (slug);
 create index if not exists idx_lovique_gifts_creator on public.lovique_gifts (creator_id);
 
+-- Intentionally omits hard FK on gift_id so creators can upload photos & voice notes
+-- in Step 5 before clicking Save Draft / Publish. Deleting a gift removes its media
+-- rows and Storage objects via SupabaseGiftRepository.deleteGift().
 create table if not exists public.lovique_media (
   media_id text primary key,
-  gift_id text not null references public.lovique_gifts (id) on delete cascade,
+  gift_id text not null,
   creator_id text not null,
   file_name text not null,
   mime_type text not null,
@@ -28,12 +31,13 @@ create table if not exists public.lovique_media (
 );
 
 create index if not exists idx_lovique_media_gift on public.lovique_media (gift_id);
+create index if not exists idx_lovique_media_creator on public.lovique_media (creator_id);
 
 -- Row Level Security: deny all direct anon access; server routes access via service role only.
 alter table public.lovique_gifts enable row level security;
 alter table public.lovique_media enable row level security;
 
--- Create private storage bucket (run once in Storage or SQL):
+-- Create private storage bucket (not publicly listed):
 insert into storage.buckets (id, name, public)
 values ('lovique-private-media', 'lovique-private-media', false)
 on conflict (id) do nothing;

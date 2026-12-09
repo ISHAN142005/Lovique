@@ -1,10 +1,18 @@
+const resolvedDomain =
+  process.env.NEXT_PUBLIC_APP_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000");
+
 export const BRAND_CONFIG = {
   name: "LOVIQUE",
   tagline: "A little world, made with love.",
   heroHeadline: "A Little World Made Just For Someone Special.",
   description:
     "LOVIQUE is a luxury digital gifting atelier where you craft bespoke floral bouquets, wax-sealed letters, polaroid memories, voice notes, and interactive surprises into a private shareable keepsake.",
-  domain: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  domain: resolvedDomain,
   colors: {
     blushRose: "#F5C6D8",
     blushPink: "#F8C8DC",

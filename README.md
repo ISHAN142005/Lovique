@@ -105,6 +105,32 @@ To enable global multi-device cloud storage with **Supabase**:
 
 ---
 
+## Deploy to Vercel (Public Production)
+
+LOVIQUE is production-ready for one-click deployment on **Vercel** with **Supabase** for permanent shareable gift links and private photo/voice storage.
+
+### 1. Create a Free Supabase Project (2 minutes)
+1. Sign in to [Supabase](https://supabase.com/) and create a new project.
+2. Open **SQL Editor** and run the contents of [`supabase/schema.sql`](./supabase/schema.sql) — this creates the `lovique_gifts` table, `lovique_media` table, strict RLS policies, and the private `lovique-private-media` storage bucket.
+3. Go to **Project Settings → API** and copy:
+   - **Project URL** (`NEXT_PUBLIC_SUPABASE_URL`)
+   - **anon public key** (`NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+   - **service_role secret key** (`SUPABASE_SERVICE_ROLE_KEY`)
+
+### 2. Import & Deploy on Vercel
+1. Go to [vercel.com/new](https://vercel.com/new) and import `ISHAN142005/Lovique`.
+2. Add these **Environment Variables** in Vercel Project Settings:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` *(Server-side only — never prefix with `NEXT_PUBLIC_`)*
+   - `LOVIQUE_SESSION_SECRET` *(Any random 32+ character string for signing creator/unlock cookies)*
+   - `SUPABASE_MEDIA_BUCKET` = `lovique-private-media`
+3. Click **Deploy**! Vercel automatically configures `VERCEL_PROJECT_PRODUCTION_URL` for shareable links and OpenGraph social cards (`/opengraph-image`).
+
+> **Note on deploying without Supabase**: If deployed to Vercel before adding Supabase environment variables, LOVIQUE gracefully uses temporary `/tmp` storage so previews never crash, and displays a storage notice in the studio & dashboard until Supabase is connected.
+
+---
+
 ## Local Setup
 
 ```bash

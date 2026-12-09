@@ -33,7 +33,7 @@ import type { GiftSummary } from "@/types/gift";
 export function CreatorDashboardClient() {
   const [gifts, setGifts] = useState<GiftSummary[]>([]);
   const [loading, setLoading] = useState(true);
-  const [storageMode, setStorageMode] = useState<"supabase" | "local-server">("local-server");
+  const [storageMode, setStorageMode] = useState<"supabase" | "local-server" | "ephemeral-tmp">("local-server");
   const [filter, setFilter] = useState<"all" | "published" | "draft">("all");
   const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -213,7 +213,11 @@ export function CreatorDashboardClient() {
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E9D6C2] bg-[#FFF1E8] px-3.5 py-1.5 text-xs text-[#7D5844]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#A34F72]" />
-              {storageMode === "supabase" ? "Supabase Cloud Storage" : "Local Server Persistence"}
+              {storageMode === "supabase"
+                ? "Supabase Cloud Storage"
+                : storageMode === "ephemeral-tmp"
+                ? "Temporary Preview Storage (Add Supabase for Permanent Links)"
+                : "Local Server Persistence"}
             </span>
             <LinkButton href="/create" variant="primary" size="md">
               <Plus className="h-4 w-4" />

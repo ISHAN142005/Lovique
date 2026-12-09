@@ -75,6 +75,40 @@ export function fileToDataUrl(file: Blob): Promise<string> {
 }
 
 /**
+ * Compresses large browser images (> 2.5 MB) via canvas so phone camera photos
+ * upload smoothly within Vercel's 4.5 MB serverless request body limit.
+ */
+async function compressImageIfNeeded(file: File | Blob): Promise<Blob> {
+  if (typeof window === "undefined" || file.size <= 2.5 * 1024 * 1024) {
+    return file;
+  }
+  const type = file.type || "";
+  if (type === "image/gif" || !type.startsWith("image/")) {
+    return file;
+  }
+  try {
+    const bitmap = await createImageBitmap(file);
+    const maxDim = 1920;
+    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close();
+    const compressed = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob((b) => resolve(b), "image/jpeg", 0.84)
+    );
+    return compressed && compressed.size < file.size ? compressed : file;
+  } catch {
+    return file;
+  }
+}
+
+/**
  * Attempts private server media upload first (`/api/media`), falling back to a local data URL
  * only if the upload endpoint is unavailable.
  */
@@ -85,11 +119,12 @@ export async function uploadPrivateMedia(
   fallbackName = "upload"
 ): Promise<{ url: string; mediaId?: string; sizeBytes: number; mimeType: string; fileName: string }> {
   const fileName = file instanceof File ? file.name : fallbackName;
-  const mimeType = (file.type || (kind === "image" ? "image/png" : "audio/webm")).split(";")[0];
+  const uploadBlob = kind === "image" ? await compressImageIfNeeded(file) : file;
+  const mimeType = (uploadBlob.type || (kind === "image" ? "image/jpeg" : "audio/webm")).split(";")[0];
 
   try {
     const form = new FormData();
-    form.append("file", file, fileName);
+    form.append("file", uploadBlob, fileName);
     form.append("giftId", giftId);
     form.append("kind", kind);
 
@@ -104,7 +139,7 @@ export async function uploadPrivateMedia(
         return {
           url: data.url,
           mediaId: data.mediaId,
-          sizeBytes: file.size,
+          sizeBytes: uploadBlob.size,
           mimeType,
           fileName,
         };
@@ -114,10 +149,10 @@ export async function uploadPrivateMedia(
     // Fallback to client Data URL when running without server media route
   }
 
-  const dataUrl = await fileToDataUrl(file);
+  const dataUrl = await fileToDataUrl(uploadBlob);
   return {
     url: dataUrl,
-    sizeBytes: file.size,
+    sizeBytes: uploadBlob.size,
     mimeType,
     fileName,
   };
